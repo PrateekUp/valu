@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 tu haara nahi ... tu special hai 💘</title>
+<style>
+/* ========== DREAMY VALENTINE STYLES ========== */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+min-height: 100vh;
+background: linear-gradient(145deg, #fbc7d1 0%, #ffe0e7 40%, #ffdde1 100%);
+background-attachment: fixed;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 1.5rem;
+position: relative;
+animation: bgGlow 8s infinite alternate;
+}
+
+@keyframes bgGlow {
+0% { background: linear-gradient(145deg, #fbc7d1, #ffe0e7, #ffd0d7); }
+100% { background: linear-gradient(145deg, #ffd9e2, #ffc1cc, #ffb6c1); }
+}
+
+/* floating hearts background (pure css) */
+body::before {
+content: "❤️";
+position: absolute;
+font-size: 2.8rem;
+top: 5%;
+left: 8%;
+opacity: 0.1;
+transform: rotate(-10deg);
+animation: float 16s infinite ease-in-out;
+}
+
+body::after {
+content: "❤️";
+position: absolute;
+font-size: 4rem;
+bottom: 5%;
+right: 6%;
+opacity: 0.1;
+transform: rotate(20deg);
+animation: float 19s infinite reverse;
+}
+
+.heart-bg-1, .heart-bg-2, .heart-bg-3 {
+position: absolute;
+font-size: 3rem;
+opacity: 0.08;
+user-select: none;
+pointer-events: none;
+}
+
+.heart-bg-1 { top: 15%; right: 12%; animation: float 14s infinite; content: "💖"; }
+.heart-bg-2 { bottom: 20%; left: 5%; animation: float 17s infinite; content: "💗"; }
+.heart-bg-3 { top: 40%; left: 20%; animation: float 21s infinite; content: "💘"; }
+
+@keyframes float {
+0% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-25px) rotate(8deg); }
+100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.card {
+max-width: 700px;
+width: 100%;
+background: rgba(255, 245, 245, 0.7);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-radius: 60px 60px 60px 60px;
+border: 2px solid rgba(255, 255, 255, 0.5);
+box-shadow: 0 30px 50px rgba(200, 80, 120, 0.25),
+0 0 0 2px rgba(255, 192, 203, 0.3),
+inset 0 0 30px rgba(255, 230, 235, 0.6);
+padding: 2.8rem 2rem;
+position: relative;
+z-index: 10;
+transition: box-shadow 0.4s;
+animation: cardAppear 0.9s cubic-bezier(0.21, 1.11, 0.35, 1.1);
+}
+
+@keyframes cardAppear {
+0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.card:hover {
+box-shadow: 0 40px 60px rgba(220, 100, 140, 0.35), 0 0 0 4px rgba(255, 220, 240, 0.5);
+}
+
+.valentine-question {
+font-size: 2.7rem;
+font-weight: 700;
+text-align: center;
+color: #9f2b4b;
+margin-bottom: 1.5rem;
+letter-spacing: 2px;
+word-break: break-word;
+text-shadow: 4px 4px 0 #ffe3ed, 6px 6px 20px rgba(255, 160, 210, 0.4);
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.valentine-question span {
+display: inline-block;
+animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+
+.button-panel {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 3rem;
+margin-top: 2rem;
+margin-bottom: 1.5rem;
+flex-wrap: wrap;
+position: relative;
+}
+
+/* ===== BUTTON STYLES (3D, glossy) ===== */
+.btn {
+border: none;
+border-radius: 60px;
+font-size: 2rem;
+font-weight: 700;
+padding: 0.9rem 2.8rem;
+cursor: pointer;
+transition: all 0.2s ease;
+letter-spacing: 3px;
+box-shadow: 0 15px 0 rgba(0, 0, 0, 0.12), 0 8px 15px rgba(0,0,0,0.1);
+position: relative;
+transform: scale(1);
+color: white;
+display: inline-block;
+border: 2px solid rgba(255,255,255,0.6);
+}
+
+.yes-btn {
+background: radial-gradient(circle at 30% 20%, #ff6b8b, #d43f5e);
+box-shadow: 0 12px 0 #821a32, 0 12px 25px #ff9eb5;
+transition: 0.1s transform, 0.2s box-shadow;
+text-shadow: 0 2px 0 rgba(0,0,0,0.1);
+}
+
+.yes-btn:hover {
+transform: scale(1.07) translateY(-5px);
+box-shadow: 0 8px 0 #821a32, 0 20px 30px #f95b7a;
+background: radial-gradient(circle at 30% 20%, #ff8da1, #e44a6a);
+}
+
+.yes-btn:active {
+transform: scale(1.02) translateY(5px);
+box-shadow: 0 5px 0 #821a32, 0 12px 25px #f95b7a;
+}
+
+/* --- The EVIL NO BUTTON that runs away --- */
+.no-btn {
+background: radial-gradient(circle at 70% 20%, #5f5f6b, #3a3a44);
+box-shadow: 0 12px 0 #1e1e24, 0 12px 25px rgba(0,0,0,0.2);
+color: #f2e6e9;
+position: relative;
+transition: 0.05s linear; /* faster movement */
+will-change: transform, left, top, right, bottom;
+border: 2px solid rgba(255,200,200,0.3);
+text-shadow: 0 2px 0 black;
+cursor: default; /* changes to 'not-allowed' feel but we move it */
+}
+
+/* no hover effect on no-btn — it flees! we handle via JS, but also style */
+.no-btn:hover {
+/* no fixed style, it's dynamically moved */
+background: radial-gradient(circle at 70% 20%, #727280, #494954);
+box-shadow: 0 12px 0 #1e1e24;
+}
+
+.response-area {
+margin-top: 2.8rem;
+text-align: center;
+min-height: 120px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+
+.response-message {
+font-size: 2.4rem;
+font-weight: 700;
+color: #a62e4e;
+background: rgba(255, 215, 220, 0.7);
+backdrop-filter: blur(8px);
+padding: 1rem 2rem;
+border-radius: 80px;
+border: 3px dashed #ff7b9c;
+letter-spacing: 6px;
+transform: scale(1);
+animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+text-shadow: 2px 2px 0 #ffe3eb;
+box-shadow: 0 10px 25px rgba(255, 110, 140, 0.3);
+display: inline-block;
+word-break: break-word;
+}
+
+@keyframes pop {
+0% { opacity: 0; transform: scale(0.2) rotate(-5deg); }
+80% { transform: scale(1.1) rotate(2deg); }
+100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.hidden-message {
+display: none;
+}
+
+.emoji-flood {
+font-size: 2.2rem;
+margin-top: 0.5rem;
+letter-spacing: 12px;
+animation: sparkle 1.8s infinite;
+}
+
+@keyframes sparkle {
+0% { opacity: 0.5; text-shadow: 0 0 5px gold; }
+50% { opacity: 1; text-shadow: 0 0 20px #ffb3c6; }
+100% { opacity: 0.5; text-shadow: 0 0 5px #ffc0cb; }
+}
+
+.tiny-note {
+margin-top: 2rem;
+color: #b35466;
+font-size: 0.95rem;
+font-style: italic;
+background: rgba(255,255,240,0.4);
+padding: 0.6rem 1.8rem;
+border-radius: 50px;
+backdrop-filter: blur(5px);
+border: 1px solid #ffc1c1;
+}
+
+/* responsive */
+@media (max-width: 500px) {
+.card { padding: 2rem 1.2rem; }
+.valentine-question { font-size: 2rem; }
+.btn { font-size: 1.6rem; padding: 0.7rem 1.8rem; }
+.response-message { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- decorative floating hearts (css pseudo + extra spans for more floaties) -->
+<span class="heart-bg-1">💘</span>
+<span class="heart-bg-2">💖</span>
+<span class="heart-bg-3">💗</span>
+<span style="position: absolute; bottom: 12%; left: 15%; font-size: 3.5rem; opacity: 0.07; animation: float 23s infinite;">💕</span>
+<span style="position: absolute; top: 18%; right: 18%; font-size: 2.8rem; opacity: 0.07; animation: float 13s infinite reverse;">💞</span>
+
+<main class="card">
+<div class="valentine-question">
+<span>💌</span> Baby, Will you be my Valentine? <span>💌</span>
+</div>
+
+<!-- BUTTON ZONE : YES + FLEEING NO -->
+<div class="button-panel" id="buttonPanel">
+<!-- YES BUTTON — beauty and grace -->
+<button class="btn yes-btn" id="yesBtn">Yes</button>
+
+<!-- NO BUTTON — this little devil runs away 🏃‍♂️💨 -->
+<button class="btn no-btn" id="noBtn">No</button>
+</div>
+
+<!-- RESPONSE CONTAINER (initially hidden, appears after yes click) -->
+<div class="response-area" id="responseArea">
+<!-- initially empty — we inject magic here -->
+<div id="messageContainer"></div>
+<div id="emojiRain" class="emoji-flood hidden-message">❤️🧡💛💚💙💜🤍💖💘💝</div>
+</div>
+
+<div class="tiny-note">
+✨ उलझ कर के तेरी ज़ुल्फ़ों में यूँ आबाद हो जाऊँ,
+  कि जैसे लखनऊ का मैं अमीनाबाद हो जाऊँ। </br> तेरी ख़ातिर सोलापुर की धूप भी अपना लूँ,
+  तेरे साथ रहूँ तो हर शहर गुलज़ार हो जाऊँ। </br> तेरी मोहब्बत मिले तो बनारस की सुबह सा निखर जाऊँ,
+तेरे इश्क़ में डूबकर मैं खुद ही गंगाघाट हो जाऊँ।✨
+</div>
+</main>
+
+<script>
+(function() {
+"use strict";
+
+// ------------------------------
+// THE VIRAL VALENTINE : unclickable NO button
+// ------------------------------
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const messageContainer = document.getElementById('messageContainer');
+const emojiFlood = document.getElementById('emojiRain');
+const buttonPanel = document.getElementById('buttonPanel');
+
+// initial placeholder; no message at start
+messageContainer.innerHTML = '';
+emojiFlood.classList.add('hidden-message');
+
+// ---- FLEE BEHAVIOR: mouseenter on noBtn -----
+// The button escapes like it's haunted!
+function moveNoButton() {
+if (!noBtn) return;
+
+// get viewport and button dimensions
+const panelRect = buttonPanel.getBoundingClientRect();
+const btnRect = noBtn.getBoundingClientRect();
+
+// we want to reposition within the button panel (relative container)
+// but button is position: static originally. we make it absolutely positioned within panel for free movement
+// Ensure panel is relative for absolute positioning
+buttonPanel.style.position = 'relative';
+noBtn.style.position = 'absolute';
+
+// current left/top if not set: default values.
+if (!noBtn.style.left) {
+noBtn.style.left = (panelRect.width - btnRect.width) + 'px'; // approx right side
+noBtn.style.top = '0px';
+}
+
+// max boundaries inside panel with padding
+const maxX = panelRect.width - btnRect.width - 5; // some margin
+const maxY = panelRect.height - btnRect.height - 5;
+
+// generate random coordinates within panel, but prefer to move away from mouse?
+// we just teleport randomly, but also ensure it doesn't go too far outside.
+let newLeft, newTop;
+
+// add some spicy logic: try to move to opposite corner, but random
+const randX = Math.floor(Math.random() * maxX);
+const randY = Math.floor(Math.random() * maxY);
+
+// But we want it to move drastically away, so sometimes push to far side
+const strategy = Math.random();
+if (strategy < 0.33) {
+newLeft = Math.min(5, maxX); // left edge
+} else if (strategy < 0.66) {
+newLeft = Math.max(0, maxX - 20); // right edge
+} else {
+newLeft = randX;
+}
+
+const strategyY = Math.random();
+if (strategyY < 0.4) {
+newTop = Math.min(0, maxY); // top
+} else {
+newTop = Math.min(maxY, Math.max(0, randY));
+}
+
+// clamp
+newLeft = Math.min(maxX, Math.max(0, newLeft));
+newTop = Math.min(maxY, Math.max(0, newTop));
+
+noBtn.style.left = newLeft + 'px';
+noBtn.style.top = newTop + 'px';
+}
+
+// attach mouseenter to flee (and also mousemove on the button itself to be extra responsive)
+noBtn.addEventListener('mouseenter', function(e) {
+e.stopPropagation();
+moveNoButton();
+});
+
+// also move on hover over any part? additional: on mouseover on button
+noBtn.addEventListener('mousemove', function(e) {
+// quickly move away when cursor moves inside button (aggressive flee)
+moveNoButton();
+});
+
+// Ensure if mouse somehow clicks No, we prevent and show message that it's not allowed?
+// But we can also move it and not let click happen. We will also prevent default
+noBtn.addEventListener('click', function(e) {
+e.preventDefault();
+e.stopPropagation();
+moveNoButton(); // flee even on click
+return false;
+});
+
+// initial positioning: set noBtn absolute and place it at right side initially
+window.addEventListener('load', function() {
+buttonPanel.style.position = 'relative';
+noBtn.style.position = 'absolute';
+// place initially at far right within panel
+setTimeout(() => {
+const panelRect = buttonPanel.getBoundingClientRect();
+const btnRect = noBtn.getBoundingClientRect();
+if (panelRect.width && btnRect.width) {
+const maxX = panelRect.width - btnRect.width - 5;
+noBtn.style.left = Math.min(maxX, maxX) + 'px'; // rightmost
+noBtn.style.top = '0px';
+} else {
+noBtn.style.left = '200px';
+noBtn.style.top = '0px';
+}
+}, 20);
+});
+
+// window resize readjust to keep inside panel
+window.addEventListener('resize', function() {
+if (noBtn.style.left) {
+const panelRect = buttonPanel.getBoundingClientRect();
+const btnRect = noBtn.getBoundingClientRect();
+if (panelRect.width && btnRect.width) {
+let currentLeft = parseFloat(noBtn.style.left) || 0;
+const maxX = panelRect.width - btnRect.width - 5;
+if (currentLeft > maxX) {
+noBtn.style.left = Math.max(0, maxX) + 'px';
+}
+let currentTop = parseFloat(noBtn.style.top) || 0;
+const maxY = panelRect.height - btnRect.height - 5;
+if (currentTop > maxY) {
+noBtn.style.top = Math.max(0, maxY) + 'px';
+}
+}
+}
+});
+
+// ---------- YES BUTTON : show beautiful message "Mujhe to pta hi tha" ----------
+function showValentineResponse() {
+// beautiful reveal
+messageContainer.innerHTML = ''; // clear if any
+// create stylish response
+const responseDiv = document.createElement('div');
+responseDiv.className = 'response-message';
+responseDiv.innerText = 'Mujhe to pta hi tha'; // हिंदी swag 💋
+
+// add a sweet line
+const subText = document.createElement('div');
+subText.style.fontSize = '1.2rem';
+subText.style.marginTop = '0.7rem';
+subText.style.color = '#8f3f5c';
+subText.style.fontWeight = '500';
+subText.innerText = '❤️ I LOVE YOU SHONA, haan thi hi ❤️';
+
+// clear and append
+messageContainer.appendChild(responseDiv);
+messageContainer.appendChild(subText);
+
+// show emoji flood
+emojiFlood.classList.remove('hidden-message');
+
+// add more razzle-dazzle: confetti-ish animation? we use emojis
+// also maybe add a pulsing effect
+responseDiv.style.animation = 'none';
+responseDiv.offsetHeight; // trigger reflow
+responseDiv.style.animation = 'pop 0.6s ease-out';
+
+// Also maybe move No button out of the way as it's done? nah, it's fine
+// disable further moving? not needed, but it's cute
+}
+
+yesBtn.addEventListener('click', function(e) {
+e.preventDefault();
+showValentineResponse();
+// optional: make yes btn sparkle
+yesBtn.style.transform = 'scale(1.1)';
+setTimeout(() => { yesBtn.style.transform = 'scale(1)'; }, 200);
+
+// also can we lock the no button to be less tempting? but no need, keep alive
+});
+
+// additional: if someone tries to touch no button on touch device, move it on touchstart
+noBtn.addEventListener('touchstart', function(e) {
+e.preventDefault();
+moveNoButton();
+});
+noBtn.addEventListener('touchmove', function(e) {
+e.preventDefault();
+moveNoButton();
+});
+
+// also if mouse gets near button border, flee aggressively: listen on parent?
+// we already have mouseenter and mousemove.
+
+// set default hidden for emoji flood
+emojiFlood.classList.add('hidden-message');
+
+// extra beauty: floating no button but stay inside panel
+// we will also move no button when mouse moves over panel? maybe too aggressive. but current is enough
+})();
+</script>
+
+<!-- manually inject few more decorative heart spans after script? not necessary -->
+<div style="display: none;">love</div>
+<!-- absolutely nothing else — pure html in one file -->
+</body>
+</html>
